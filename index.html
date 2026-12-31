@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ghita EL MIR</title>
+<meta name="claude:search" content="Personal portfolio website of a computer science engineering student focused on data and AI. A dark, moonlit page with an animated illustration of a woman coding at night, a featured project with its architecture diagram, other projects, skills and contact links. Also known as a developer portfolio, personal site or online CV.">
+<meta name="description" content="Ghita EL MIR, CS engineering student at Mundiapolis University and aspiring data & AI engineer. Projects, skills and contact.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0614'/%3E%3Cmask id='m'%3E%3Crect width='64' height='64' fill='%23fff'/%3E%3Ccircle cx='40' cy='26' r='16' fill='%23000'/%3E%3C/mask%3E%3Ccircle cx='32' cy='32' r='18' fill='%23f6ecff' mask='url(%23m)'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500;1,600&family=Outfit:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0614;--bg2:#120a20;--plum:#1d0f33;--card:#160c27;--line:#33204f;--ink:#f3ecff;--muted:#b6a6d2;--violet:#c77dff;--rose:#ff8fab;--gold:#e0c097;--serif:'Cormorant Garamond',Georgia,'Times New Roman',serif;--sans:'Outfit',system-ui,'Segoe UI',sans-serif;--mono:'JetBrains Mono',Consolas,monospace}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;color-scheme:dark;background:var(--bg);color:var(--ink);font:17px/1.6 var(--sans);overflow-x:clip}
+a{color:inherit}
+img,svg{max-width:100%}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.05;margin:0}
+h2{font-size:clamp(36px,5vw,52px);font-style:italic}
+h3{font-size:30px}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(56px,8vw,110px);padding-inline:max(5vw,16px)}
+.sky{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 80% 60% at 80% 0%,#24103f 0%,transparent 60%),var(--bg)}
+.sky i{position:absolute;width:2px;height:2px;border-radius:50%;background:#f6ecff;animation:tw ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.1}50%{opacity:.9}}
+.shoot{position:absolute;top:12%;right:8%;width:90px;height:1.5px;background:linear-gradient(90deg,#f6ecff,transparent);transform:rotate(-25deg);opacity:0;animation:shoot 11s linear infinite}
+@keyframes shoot{0%{opacity:0;translate:0 0}2%{opacity:1}9%{opacity:0;translate:-420px 200px}100%{opacity:0;translate:-420px 200px}}
+
+/* nav */
+nav{position:sticky;top:0;z-index:10;background:rgba(11,6,20,.78);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:24px;padding:12px max(5vw,16px);flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:italic 600 24px var(--serif)}
+.logo svg{width:28px;height:28px}
+.links{display:flex;gap:6px;margin-left:auto;overflow-x:auto;scrollbar-width:none}.links::-webkit-scrollbar{display:none}
+.links a{flex:none;text-decoration:none;color:var(--muted);padding:10px 12px;border-radius:10px;font-size:16px}
+.links a:hover,.links a:focus-visible{color:var(--ink);background:var(--plum)}
+#lang{font:500 15px var(--sans);color:var(--ink);background:var(--plum);border:1px solid var(--line);border-radius:999px;padding:10px 16px;min-height:44px;cursor:pointer}
+#lang b{color:var(--violet)}
+#lang:hover{border-color:var(--violet)}
+:focus-visible{outline:2px solid var(--violet);outline-offset:3px}
+
+/* hero */
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,64px);align-items:center;min-height:calc(100svh - 140px)}
+.hero h1{font-size:clamp(56px,8.5vw,104px);font-style:italic;letter-spacing:-.01em;background:linear-gradient(100deg,#f6ecff 30%,var(--violet) 70%,var(--rose));-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.08em}
+.hi{color:var(--gold);font-size:18px;margin-bottom:8px}
+.role{font:400 clamp(18px,2.2vw,23px) var(--mono);color:#e6d4ff;margin:18px 0 22px;min-height:1.6em}
+.role .caret{display:inline-block;width:.55em;height:1.1em;background:var(--rose);vertical-align:-.18em;margin-left:3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.intro{color:var(--muted);max-width:34em;font-size:18px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin:30px 0 26px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:12px 22px;border-radius:999px;text-decoration:none;font-weight:500;border:1px solid var(--line);transition:transform .2s,border-color .2s,background .2s}
+.btn:hover{transform:translateY(-2px);border-color:var(--violet)}
+.btn.main{background:var(--violet);color:#160826;border-color:var(--violet)}
+.btn.main:hover{background:#d79bff}
+.socials{display:flex;gap:10px}
+.socials a{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);color:var(--muted);transition:color .2s,border-color .2s,transform .2s}
+.socials a:hover{color:var(--ink);border-color:var(--rose);transform:translateY(-2px)}
+.socials svg,.ico{width:20px;height:20px;fill:currentColor}
+.art{width:100%;height:auto;display:block}
+
+/* scene animation */
+.twk{animation:tw ease-in-out infinite}
+.glyph{opacity:0;animation:rise linear infinite}
+@keyframes rise{0%{opacity:0;transform:translateY(0)}20%{opacity:.7}75%{opacity:.3}100%{opacity:0;transform:translateY(-90px)}}
+.breathe{animation:breathe 5s ease-in-out infinite}
+@keyframes breathe{0%,100%{opacity:.5}50%{opacity:1}}
+.code{animation:scroll 16s linear infinite}
+@keyframes scroll{to{transform:translateY(-168px)}}
+.steam{stroke-dasharray:6 44;animation:steam 3s linear infinite}
+@keyframes steam{0%{stroke-dashoffset:50;opacity:0}30%{opacity:.8}100%{stroke-dashoffset:0;opacity:0}}
+.sway{transform-box:fill-box;transform-origin:50% 0;animation:sway 4s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+.leaf{transform-box:fill-box;transform-origin:50% 100%;animation:leaf 5s ease-in-out infinite}
+@keyframes leaf{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+.flow{stroke-dasharray:5 7;animation:flow 1.4s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-24}}
+
+/* about */
+.about .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:start}
+.about p{color:var(--muted);font-size:18px;margin-top:20px;max-width:36em}
+.about p strong{color:var(--ink);font-weight:500}
+.quote{font:italic 500 26px/1.3 var(--serif);color:var(--gold);margin-top:28px;max-width:22em}
+.facts{display:grid;gap:2px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.facts div{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:12px;padding:18px 22px;background:var(--card)}
+.facts dt{color:var(--muted);font-size:15px;padding-top:2px}
+.facts dd{margin:0;font-weight:500}
+.now{color:var(--rose)}
+.now::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--rose);margin-right:8px;vertical-align:2px;box-shadow:0 0 0 0 rgba(255,143,171,.6);animation:ping 2s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 8px rgba(255,143,171,0)}100%{box-shadow:0 0 0 0 rgba(255,143,171,0)}}
+
+/* projects */
+.projects{background:var(--bg2);border-block:1px solid var(--line)}
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px;margin-bottom:36px}
+.head p{color:var(--muted);max-width:30em}
+.feat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);padding:clamp(22px,3.5vw,44px);border:1px solid var(--line);border-radius:24px;background:var(--card);margin-bottom:24px}
+.tag{display:inline-block;color:var(--gold);font-size:15px;margin-bottom:10px}
+.feat h3{font-size:clamp(34px,4vw,46px);font-style:italic}
+.feat .sub{color:#e6d4ff;margin:8px 0 18px;font-size:18px}
+.feat ul{margin:0 0 22px;padding:0;list-style:none;display:grid;gap:10px}
+.feat li{padding-left:22px;position:relative;color:var(--muted)}
+.feat li::before{content:"✦";position:absolute;left:0;color:var(--violet);font-size:13px;top:3px}
+.feat li strong{color:var(--ink);font-weight:500}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{font-size:14px;padding:5px 12px;border-radius:999px;background:var(--plum);border:1px solid var(--line);color:#e6d4ff}
+.diagram{overflow-x:auto;border-radius:16px;background:var(--bg);border:1px solid var(--line);padding:12px;align-self:center}
+.diagram svg{display:block;min-width:460px;width:100%;height:auto}
+.gh{display:inline-flex;align-items:center;gap:8px;margin-top:22px;color:var(--violet);text-decoration:none;font-weight:500;min-height:44px}
+.gh:hover{color:var(--rose)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.card{display:flex;flex-direction:column;padding:28px;border:1px solid var(--line);border-radius:20px;background:var(--card);transition:transform .25s,border-color .25s}
+.card:hover{transform:translateY(-4px);border-color:var(--violet)}
+.card svg.pic{width:56px;height:56px;margin-bottom:18px}
+.card h3{font-size:28px;font-style:italic}
+.card p{color:var(--muted);margin:10px 0 18px;flex:1}
+
+/* skills */
+.skills .grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+#cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+.skill{padding:26px;border-radius:20px;border:1px solid var(--line);background:var(--card)}
+.skill h3{font-size:24px;margin-bottom:16px;color:var(--gold);font-style:italic}
+
+/* contact */
+.contact{background:var(--plum);border-top:1px solid var(--line)}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(28px,5vw,80px);align-items:center}
+.contact p{color:var(--muted);margin-top:18px;font-size:18px;max-width:28em}
+.ways{display:grid;gap:14px}
+.way{display:flex;align-items:center;gap:16px;padding:18px 20px;border-radius:18px;border:1px solid var(--line);background:var(--card);text-decoration:none;transition:border-color .2s,transform .2s;flex-wrap:wrap}
+.way:hover{border-color:var(--rose);transform:translateX(4px)}
+.way .ico{width:26px;height:26px;color:var(--violet);flex:none}
+.way div{flex:1}
+.way b{display:block;font-weight:500}
+.way small{color:var(--muted);font-size:15px;overflow-wrap:anywhere}
+#copy{font:500 15px var(--sans);color:var(--ink);background:var(--plum);border:1px solid var(--line);border-radius:999px;padding:10px 16px;min-height:44px;cursor:pointer}
+#copy:hover{border-color:var(--violet)}
+footer{padding:40px max(5vw,16px);text-align:center;color:var(--muted);font-size:15px;border-top:1px solid var(--line)}
+.moon{width:44px;height:44px;margin:0 auto 14px;border-radius:50%;background:#f6ecff;position:relative;overflow:hidden;box-shadow:0 0 30px rgba(224,195,252,.35)}
+.moon::after{content:"";position:absolute;inset:-2px;border-radius:50%;background:var(--bg);animation:phase 12s linear infinite}
+@keyframes phase{from{transform:translateX(-110%)}to{transform:translateX(110%)}}
+
+@media (max-width:900px){
+  .hero .wrap,.about .wrap,.feat,.contact .wrap{grid-template-columns:minmax(0,1fr)}
+  .hero .wrap{min-height:0}
+  .grid,.skills .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:600px){
+  .grid,.skills .grid,#cards{grid-template-columns:minmax(0,1fr)}
+  .links{order:3;width:100%;margin-left:0}
+  #lang{margin-left:auto}
+  .facts div{grid-template-columns:minmax(0,1fr);gap:2px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .glyph,.shoot{display:none}
+}
+</style>
+</head>
+<body>
+<div class="sky" id="sky"><span class="shoot"></span></div>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Ghita EL MIR, home">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><mask id="lm"><rect width="64" height="64" fill="#fff"/><circle cx="40" cy="26" r="16" fill="#000"/></mask><circle cx="32" cy="32" r="18" fill="#f6ecff" mask="url(#lm)"/></svg>
+      Ghita
+    </a>
+    <div class="links">
+      <a href="#about" data-i18n="nav_about">About</a>
+      <a href="#projects" data-i18n="nav_projects">Projects</a>
+      <a href="#skills" data-i18n="nav_skills">Skills</a>
+      <a href="#contact" data-i18n="nav_contact">Contact</a>
+    </div>
+    <button id="lang" type="button" aria-label="Changer de langue / Switch language"><b>EN</b> · FR</button>
+  </div>
+</nav>
+
+<header class="band hero" id="top">
+  <div class="wrap">
+    <div>
+      <p class="hi" data-i18n="hi">Hello, I'm</p>
+      <h1>Ghita EL MIR</h1>
+      <p class="role" aria-live="polite"><span id="typed">Aspiring Data &amp; AI engineer</span><span class="caret"></span></p>
+      <p class="intro" data-i18n="intro">Computer science engineering student at Mundiapolis University, Morocco. I learn by building: from microservices driven by AI agents to data apps and dashboards.</p>
+      <div class="cta">
+        <a class="btn main" href="#projects" data-i18n="cta_projects">See my projects</a>
+        <a class="btn" href="#contact" data-i18n="cta_contact">Get in touch</a>
+      </div>
+      <div class="socials">
+        <a href="https://github.com/elmirghita" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg></a>
+        <a href="https://www.linkedin.com/in/ghita-el-mir-7aa7b9332/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg></a>
+        <a href="mailto:ghita.elmir.cs@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm1 2.3V17h16V7.3l-8 5.6-8-5.6ZM5.6 7l6.4 4.5L18.4 7H5.6Z"/></svg></a>
+      </div>
+    </div>
+
+    <!-- illustration: coding by moonlight -->
+    <svg class="art" viewBox="0 0 600 580" role="img" aria-label="Illustration: a woman with a pencil in her bun codes at night in front of a glowing screen, under an arched window with a crescent moon">
+      <defs>
+        <linearGradient id="win" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f0720"/><stop offset="1" stop-color="#2c1250"/></linearGradient>
+        <radialGradient id="glow"><stop offset="0" stop-color="#c77dff" stop-opacity=".6"/><stop offset="1" stop-color="#c77dff" stop-opacity="0"/></radialGradient>
+        <radialGradient id="mglow"><stop offset=".3" stop-color="#e0c3fc" stop-opacity=".55"/><stop offset="1" stop-color="#e0c3fc" stop-opacity="0"/></radialGradient>
+        <linearGradient id="scr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e0c38"/><stop offset="1" stop-color="#341459"/></linearGradient>
+        <clipPath id="arch"><path d="M60 560V230a240 240 0 0 1 480 0v330Z"/></clipPath>
+        <clipPath id="screen"><rect x="186" y="250" width="228" height="140" rx="5"/></clipPath>
+        <mask id="cres"><rect width="600" height="580" fill="#fff"/><circle cx="452" cy="112" r="34" fill="#000"/></mask>
+        <filter id="rim" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur in="SourceAlpha" stdDeviation="4" result="b"/><feFlood flood-color="#c77dff" flood-opacity=".9"/><feComposite in2="b" operator="in" result="g"/><feMerge><feMergeNode in="g"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      </defs>
+      <ellipse cx="300" cy="560" rx="280" ry="16" fill="#000" opacity=".45"/>
+      <g clip-path="url(#arch)">
+        <rect width="600" height="580" fill="url(#win)"/>
+        <g id="wstars" fill="#f6ecff"></g>
+        <circle cx="435" cy="125" r="110" fill="url(#mglow)" class="breathe"/>
+        <circle cx="435" cy="125" r="40" fill="#f6ecff" mask="url(#cres)"/>
+        <!-- distant hills -->
+        <path d="M60 410 C150 370 220 395 300 375 S460 360 540 385 V560 H60Z" fill="#1d0c36"/>
+        <path d="M60 440 C170 410 260 430 340 412 S480 420 540 430 V560 H60Z" fill="#160a2a"/>
+        <ellipse cx="300" cy="320" rx="230" ry="170" fill="url(#glow)" class="breathe"/>
+      </g>
+      <!-- window frame -->
+      <path d="M60 560V230a240 240 0 0 1 480 0v330" fill="none" stroke="#3c1f5c" stroke-width="10"/>
+      <path d="M300 -10V230M60 230h480" stroke="#3c1f5c" stroke-width="5" clip-path="url(#arch)"/>
+      <!-- floating glyphs -->
+      <g font-family="JetBrains Mono,Consolas,monospace" font-size="16">
+        <text class="glyph" x="95" y="300" fill="#c77dff" style="animation-duration:8s">&lt;/&gt;</text>
+        <text class="glyph" x="480" y="330" fill="#ff8fab" style="animation-duration:9s;animation-delay:-3s">{ }</text>
+        <text class="glyph" x="140" y="210" fill="#e0c097" style="animation-duration:10s;animation-delay:-6s">λ</text>
+        <text class="glyph" x="500" y="240" fill="#e0c3fc" style="animation-duration:7s;animation-delay:-2s">∑</text>
+        <text class="glyph" x="120" y="380" fill="#e0c3fc" style="animation-duration:9s;animation-delay:-5s">01</text>
+        <text class="glyph" x="455" y="410" fill="#c77dff" style="animation-duration:8s;animation-delay:-7s">=&gt;</text>
+      </g>
+      <!-- desk -->
+      <rect x="20" y="452" width="560" height="16" rx="4" fill="#1d0e33"/>
+      <rect x="20" y="452" width="560" height="2" fill="#c77dff" opacity=".35"/>
+      <rect x="50" y="468" width="14" height="92" fill="#150a26"/><rect x="536" y="468" width="14" height="92" fill="#150a26"/>
+      <!-- books -->
+      <rect x="58" y="430" width="92" height="22" rx="3" fill="#2c1450"/><rect x="66" y="410" width="78" height="20" rx="3" fill="#3a1a66"/><rect x="62" y="392" width="84" height="18" rx="3" fill="#24103f"/>
+      <rect x="66" y="438" width="76" height="2" fill="#e0c097" opacity=".6"/>
+      <!-- plant -->
+      <path d="M470 452l5-26h30l5 26z" fill="#24103f" stroke="#3c1f5c"/>
+      <ellipse class="leaf" cx="478" cy="404" rx="7" ry="22" transform="rotate(-25 478 404)" fill="#2c1450"/>
+      <ellipse class="leaf" cx="490" cy="396" rx="7" ry="27" fill="#371a5f" style="animation-delay:-1.5s"/>
+      <ellipse class="leaf" cx="502" cy="405" rx="7" ry="22" transform="rotate(25 502 405)" fill="#2c1450" style="animation-delay:-3s"/>
+      <!-- mug -->
+      <rect x="410" y="420" width="32" height="32" rx="4" fill="#24103f" stroke="#3c1f5c"/>
+      <path d="M442 428q13 0 13 9t-13 9" fill="none" stroke="#3c1f5c" stroke-width="3"/>
+      <g fill="none" stroke="#e0c3fc" stroke-width="2" stroke-linecap="round">
+        <path class="steam" d="M418 412q-6-10 0-19t0-20"/><path class="steam" style="animation-delay:-1s" d="M426 412q-6-10 0-19t0-20"/><path class="steam" style="animation-delay:-2s" d="M434 412q-6-10 0-19t0-20"/>
+      </g>
+      <!-- monitor -->
+      <rect x="178" y="242" width="244" height="156" rx="10" fill="#0f061c" stroke="#3c1f5c" stroke-width="2"/>
+      <rect x="186" y="250" width="228" height="140" rx="5" fill="url(#scr)"/>
+      <g clip-path="url(#screen)"><g class="code" id="code"></g></g>
+      <rect x="290" y="398" width="20" height="40" fill="#0f061c"/><ellipse cx="300" cy="452" rx="50" ry="5" fill="#0f061c"/>
+      <!-- her -->
+      <g transform="translate(300 352) scale(1.45) translate(-890 -262)">
+        <g filter="url(#rim)">
+          <path d="M879 298C873 314 852 318 832 326 815 333 809 350 807 372L803 430H977L973 372C971 350 965 333 948 326 928 318 907 314 901 298Z" fill="#04020a"/>
+          <rect x="879" y="278" width="22" height="34" rx="8" fill="#04020a"/>
+          <ellipse cx="890" cy="262" rx="25" ry="28" fill="#04020a"/>
+          <circle cx="891" cy="230" r="15" fill="#04020a"/>
+        </g>
+        <path class="sway" d="M872 246C866 262 872 280 866 298" fill="none" stroke="#04020a" stroke-width="2"/>
+        <path class="sway" style="animation-delay:-2s" d="M908 246C914 262 908 282 913 300" fill="none" stroke="#04020a" stroke-width="2"/>
+        <line x1="868" y1="236" x2="914" y2="214" stroke="#e0c097" stroke-width="3.2" stroke-linecap="round"/>
+        <line x1="914" y1="214" x2="921" y2="211" stroke="#ff8fab" stroke-width="3.2" stroke-linecap="round"/>
+      </g>
+    </svg>
+  </div>
+</header>
+
+<section class="band about" id="about">
+  <div class="wrap">
+    <div>
+      <h2 data-i18n="about_t">About me</h2>
+      <p data-i18n="about_p1">I'm a computer science engineering student at Mundiapolis University, in Morocco. What drives me today is data and artificial intelligence: understanding data, building models, and connecting AI to real applications.</p>
+      <p data-i18n="about_p2">I like learning by doing. My projects range from an AI banking assistant that talks to microservices through MCP, to data apps with Streamlit and PostgreSQL, a Flutter mobile app and network architectures in Cisco Packet Tracer.</p>
+      <p class="quote" data-i18n="quote">“I learn by building. Quietly, after dark.”</p>
+    </div>
+    <dl class="facts">
+      <div><dt data-i18n="f_study">Studying</dt><dd data-i18n="f_study_v">Computer science engineering, Mundiapolis University</dd></div>
+      <div><dt data-i18n="f_based">Based in</dt><dd data-i18n="f_based_v">Morocco</dd></div>
+      <div><dt data-i18n="f_focus">Focus</dt><dd data-i18n="f_focus_v">Data science · AI &amp; machine learning · LLM agents</dd></div>
+      <div><dt data-i18n="f_now">Right now</dt><dd class="now" data-i18n="f_now_v">Building EbankSuite</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="band projects" id="projects">
+  <div class="wrap">
+    <div class="head">
+      <h2 data-i18n="proj_t">Projects</h2>
+      <p data-i18n="proj_p">A selection of what I've built, from AI and backend systems to data apps and networks.</p>
+    </div>
+
+    <article class="feat">
+      <div>
+        <span class="tag" data-i18n="feat_tag">Featured project · in progress</span>
+        <h3>EbankSuite</h3>
+        <p class="sub" data-i18n="feat_sub">An AI-powered digital banking platform built on microservices.</p>
+        <ul>
+          <li data-i18n="feat_1">An AI banking assistant built with Spring AI that calls the bank's own services as tools through an MCP client</li>
+          <li data-i18n="feat_2">Customer and account microservices exposed as MCP servers</li>
+          <li data-i18n="feat_3">Spring Cloud architecture: Eureka discovery, API Gateway, Config, OpenFeign and Resilience4j</li>
+          <li data-i18n="feat_4">Account statements generated as PDF by a Spring Batch job</li>
+          <li data-i18n="feat_5">Keycloak security (OAuth2 / OpenID Connect), Angular front-end, Docker Compose</li>
+        </ul>
+        <div class="chips"><span>Spring Boot</span><span>Spring AI</span><span>MCP</span><span>Spring Batch</span><span>Spring Cloud</span><span>Angular</span><span>Keycloak</span><span>Docker</span></div>
+        <a class="gh" href="https://github.com/elmirghita/EbankSuite" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg><span data-i18n="see_code">See the code on GitHub</span> →</a>
+      </div>
+      <div class="diagram">
+        <svg viewBox="0 0 560 330" role="img" aria-label="EbankSuite architecture: Angular front-end goes through the API Gateway, secured by Keycloak, to the customer, account and statements services; the Spring AI assistant reaches the customer and account services through MCP">
+          <g fill="none" stroke-width="1.6">
+            <path class="flow" d="M140 49H220" stroke="#c77dff"/>
+            <path class="flow" d="M420 49H340" stroke="#e0c097"/>
+            <path class="flow" d="M250 74C250 100 95 100 95 130" stroke="#c77dff"/>
+            <path class="flow" d="M280 74V130" stroke="#c77dff"/>
+            <path class="flow" d="M310 74C310 100 465 100 465 130" stroke="#c77dff"/>
+            <path class="flow" d="M120 250C120 215 95 215 95 180" stroke="#ff8fab"/>
+            <path class="flow" d="M180 250C180 215 280 215 280 180" stroke="#ff8fab"/>
+          </g>
+          <g font-family="Outfit,system-ui,sans-serif" font-size="13" text-anchor="middle">
+            <g><rect x="20" y="24" width="120" height="50" rx="10" fill="#1a0b2e" stroke="#3c1f5c"/><text x="80" y="45" fill="#f3ecff">Angular</text><text x="80" y="63" fill="#b6a6d2">front-end</text></g>
+            <g><rect x="220" y="24" width="120" height="50" rx="10" fill="#1a0b2e" stroke="#c77dff"/><text x="280" y="45" fill="#f3ecff">API Gateway</text><text x="280" y="63" fill="#b6a6d2">Spring Cloud</text></g>
+            <g><rect x="420" y="24" width="120" height="50" rx="10" fill="#1a0b2e" stroke="#3c1f5c"/><text x="480" y="45" fill="#f3ecff">Keycloak</text><text x="480" y="63" fill="#b6a6d2">OAuth2 · OIDC</text></g>
+            <text x="380" y="40" fill="#e0c097">auth</text>
+            <g><rect x="20" y="130" width="150" height="50" rx="10" fill="#1a0b2e" stroke="#3c1f5c"/><text x="95" y="151" fill="#f3ecff">Customer service</text><text x="95" y="169" fill="#ff8fab">MCP server</text></g>
+            <g><rect x="205" y="130" width="150" height="50" rx="10" fill="#1a0b2e" stroke="#3c1f5c"/><text x="280" y="151" fill="#f3ecff">Account service</text><text x="280" y="169" fill="#ff8fab">MCP server</text></g>
+            <g><rect x="390" y="130" width="150" height="50" rx="10" fill="#1a0b2e" stroke="#3c1f5c"/><text x="465" y="151" fill="#f3ecff">Statements</text><text x="465" y="169" fill="#e0c097">Spring Batch → PDF</text></g>
+            <g><rect x="40" y="250" width="200" height="56" rx="10" fill="#2a1145" stroke="#ff8fab"/><text x="140" y="273" fill="#f3ecff">AI banking assistant</text><text x="140" y="292" fill="#ff8fab">Spring AI · MCP client</text></g>
+            <text x="200" y="222" fill="#ff8fab">MCP</text>
+            <g><rect x="320" y="250" width="220" height="56" rx="10" fill="#1a0b2e" stroke="#3c1f5c" stroke-dasharray="4 4"/><text x="430" y="273" fill="#f3ecff">Eureka · Config</text><text x="430" y="292" fill="#b6a6d2">discovery for all services</text></g>
+          </g>
+        </svg>
+      </div>
+    </article>
+
+    <div class="grid" id="cards"></div>
+  </div>
+</section>
+
+<section class="band skills" id="skills">
+  <div class="wrap">
+    <div class="head">
+      <h2 data-i18n="skills_t">Skills</h2>
+      <p data-i18n="skills_p">The tools I use in my projects, and the ones I'm learning on the way to data &amp; AI.</p>
+    </div>
+    <div class="grid" id="skillgrid"></div>
+  </div>
+</section>
+
+<section class="band contact" id="contact">
+  <div class="wrap">
+    <div>
+      <h2 data-i18n="contact_t">Let's talk</h2>
+      <p data-i18n="contact_p">A project, a question about data &amp; AI, or an opportunity? Write to me, I'll answer.</p>
+    </div>
+    <div class="ways">
+      <div class="way">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm1 2.3V17h16V7.3l-8 5.6-8-5.6ZM5.6 7l6.4 4.5L18.4 7H5.6Z"/></svg>
+        <div><b>Email</b><small><a href="mailto:ghita.elmir.cs@gmail.com">ghita.elmir.cs@gmail.com</a></small></div>
+        <button id="copy" type="button" data-i18n="copy">Copy</button>
+      </div>
+      <a class="way" href="https://www.linkedin.com/in/ghita-el-mir-7aa7b9332/" target="_blank" rel="noopener">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
+        <div><b>LinkedIn</b><small>ghita-el-mir</small></div><span aria-hidden="true">→</span>
+      </a>
+      <a class="way" href="https://github.com/elmirghita" target="_blank" rel="noopener">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+        <div><b>GitHub</b><small>github.com/elmirghita</small></div><span aria-hidden="true">→</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="moon" aria-hidden="true"></div>
+  <p>© 2026 Ghita EL MIR · <span data-i18n="footer">designed and coded by moonlight</span></p>
+</footer>
+
+<script>
+{
+  const T = {
+    en: {
+      nav_about:'About', nav_projects:'Projects', nav_skills:'Skills', nav_contact:'Contact',
+      hi:"Hello, I'm",
+      intro:'Computer science engineering student at Mundiapolis University, Morocco. I learn by building: from microservices driven by AI agents to data apps and dashboards.',
+      cta_projects:'See my projects', cta_contact:'Get in touch',
+      about_t:'About me',
+      about_p1:"I'm a computer science engineering student at Mundiapolis University, in Morocco. What drives me today is data and artificial intelligence: understanding data, building models, and connecting AI to real applications.",
+      about_p2:'I like learning by doing. My projects range from an AI banking assistant that talks to microservices through MCP, to data apps with Streamlit and PostgreSQL, a Flutter mobile app and network architectures in Cisco Packet Tracer.',
+      quote:'“I learn by building. Quietly, after dark.”',
+      f_study:'Studying', f_study_v:'Computer science engineering, Mundiapolis University',
+      f_based:'Based in', f_based_v:'Morocco',
+      f_focus:'Focus', f_focus_v:'Data science · AI & machine learning · LLM agents',
+      f_now:'Right now', f_now_v:'Building EbankSuite',
+      proj_t:'Projects', proj_p:"A selection of what I've built, from AI and backend systems to data apps and networks.",
+      feat_tag:'Featured project · in progress',
+      feat_sub:'An AI-powered digital banking platform built on microservices.',
+      feat_1:"An AI banking assistant built with Spring AI that calls the bank's own services as tools through an MCP client",
+      feat_2:'Customer and account microservices exposed as MCP servers',
+      feat_3:'Spring Cloud architecture: Eureka discovery, API Gateway, Config, OpenFeign and Resilience4j',
+      feat_4:'Account statements generated as PDF by a Spring Batch job',
+      feat_5:'Keycloak security (OAuth2 / OpenID Connect), Angular front-end, Docker Compose',
+      see_code:'See the code on GitHub',
+      skills_t:'Skills', skills_p:"The tools I use in my projects, and the ones I'm learning on the way to data & AI.",
+      contact_t:"Let's talk", contact_p:"A project, a question about data & AI, or an opportunity? Write to me, I'll answer.",
+      copy:'Copy', copied:'Copied ✓', copyfail:'Select the address to copy it',
+      footer:'designed and coded by moonlight',
+      roles:['Aspiring Data & AI engineer','CS engineering student','Building AI agents with Spring AI & MCP'],
+      cards:[
+        ['GestionHopital','Hospital management web app: patients, doctors, admissions, consultations, prescriptions and billing, with search and sorting.','Python · Streamlit · PostgreSQL','GestionHopital','data'],
+        ['Spacenews','Mobile app with live space news from the Spaceflight News API (search, loading and error states) and a mission planner that computes travel time and the oxygen needed.','Flutter · Dart · REST API','Spacenews','space'],
+        ['BiblioG','Library management system with catalog search, loan tracking and an analytics dashboard (loan trends, top books).','Symfony · PHP · Doctrine · PostgreSQL · Chart.js','BiblioG','book'],
+        ['VLANs & routing','Enterprise network simulation: VLANs, inter-VLAN routing and routing between remote networks, with documented tests.','Cisco Packet Tracer · Networking','Projet_Reseau_VLANs_Routage','net']
+      ],
+      code:'See on GitHub',
+      skills:[
+        ['Data & AI',['Python','Streamlit','Spring AI','MCP','SQL']],
+        ['Backend',['Java','Spring Boot','Spring Cloud','Spring Batch','PHP · Symfony','Django','Node.js']],
+        ['Front-end & mobile',['Angular','React','Flutter · Dart','HTML · CSS']],
+        ['Databases & tools',['PostgreSQL','MySQL','Docker','Keycloak','Git','Cisco networking']]
+      ]
+    },
+    fr: {
+      nav_about:'À propos', nav_projects:'Projets', nav_skills:'Compétences', nav_contact:'Contact',
+      hi:'Bonjour, je suis',
+      intro:"Élève ingénieure en informatique à l'Université Mundiapolis, au Maroc. J'apprends en construisant : des microservices pilotés par des agents IA aux applications et tableaux de bord de données.",
+      cta_projects:'Voir mes projets', cta_contact:'Me contacter',
+      about_t:'À propos',
+      about_p1:"Je suis élève ingénieure en informatique à l'Université Mundiapolis, au Maroc. Ce qui me passionne aujourd'hui, ce sont les données et l'intelligence artificielle : comprendre les données, construire des modèles et connecter l'IA à de vraies applications.",
+      about_p2:"J'aime apprendre en pratiquant. Mes projets vont d'un assistant bancaire IA qui dialogue avec des microservices via MCP, à des applications de données avec Streamlit et PostgreSQL, une appli mobile Flutter et des architectures réseau sous Cisco Packet Tracer.",
+      quote:'« J’apprends en construisant. En silence, à la nuit tombée. »',
+      f_study:'Études', f_study_v:'Cycle ingénieur en informatique, Université Mundiapolis',
+      f_based:'Basée au', f_based_v:'Maroc',
+      f_focus:'Domaines', f_focus_v:'Data science · IA & machine learning · agents LLM',
+      f_now:'En ce moment', f_now_v:'Je construis EbankSuite',
+      proj_t:'Projets', proj_p:"Une sélection de ce que j'ai construit, de l'IA et du backend aux applications de données et aux réseaux.",
+      feat_tag:'Projet phare · en cours',
+      feat_sub:'Une plateforme bancaire numérique propulsée par l’IA, construite en microservices.',
+      feat_1:'Un assistant bancaire IA développé avec Spring AI, qui appelle les services de la banque comme outils grâce à un client MCP',
+      feat_2:'Les microservices clients et comptes exposés comme serveurs MCP',
+      feat_3:'Architecture Spring Cloud : découverte Eureka, API Gateway, Config, OpenFeign et Resilience4j',
+      feat_4:'Relevés de compte générés en PDF par un job Spring Batch',
+      feat_5:'Sécurité avec Keycloak (OAuth2 / OpenID Connect), front Angular, Docker Compose',
+      see_code:'Voir le code sur GitHub',
+      skills_t:'Compétences', skills_p:"Les outils que j'utilise dans mes projets, et ceux que j'apprends en chemin vers la data et l'IA.",
+      contact_t:'Discutons', contact_p:'Un projet, une question sur la data et l’IA, ou une opportunité ? Écrivez-moi, je vous répondrai.',
+      copy:'Copier', copied:'Copié ✓', copyfail:"Sélectionnez l'adresse pour la copier",
+      footer:'conçu et codé au clair de lune',
+      roles:['Future ingénieure Data & IA','Élève ingénieure en informatique','Je crée des agents IA avec Spring AI & MCP'],
+      cards:[
+        ['GestionHopital','Application web de gestion hospitalière : patients, médecins, admissions, consultations, ordonnances et facturation, avec recherche et tri.','Python · Streamlit · PostgreSQL','GestionHopital','data'],
+        ['Spacenews',"Application mobile d'actualités spatiales en direct via l'API Spaceflight News (recherche, chargement, gestion des erreurs) et un planificateur de mission qui calcule la durée du trajet et l'oxygène nécessaire.",'Flutter · Dart · API REST','Spacenews','space'],
+        ['BiblioG','Système de gestion de bibliothèque : recherche dans le catalogue, suivi des emprunts et tableau de bord analytique (tendances, livres les plus empruntés).','Symfony · PHP · Doctrine · PostgreSQL · Chart.js','BiblioG','book'],
+        ['VLANs & routage',"Simulation d'un réseau d'entreprise : VLANs, routage inter-VLAN et routage entre réseaux distants, avec tests documentés.",'Cisco Packet Tracer · Réseaux','Projet_Reseau_VLANs_Routage','net']
+      ],
+      code:'Voir sur GitHub',
+      skills:[
+        ['Data & IA',['Python','Streamlit','Spring AI','MCP','SQL']],
+        ['Backend',['Java','Spring Boot','Spring Cloud','Spring Batch','PHP · Symfony','Django','Node.js']],
+        ['Front-end & mobile',['Angular','React','Flutter · Dart','HTML · CSS']],
+        ['Bases de données & outils',['PostgreSQL','MySQL','Docker','Keycloak','Git','Réseaux Cisco']]
+      ]
+    }
+  };
+
+  const pics = {
+    data:'<svg class="pic" viewBox="0 0 56 56" aria-hidden="true"><rect width="56" height="56" rx="14" fill="#2a1145"/><rect x="13" y="30" width="6" height="13" rx="2" fill="#c77dff"/><rect x="25" y="20" width="6" height="23" rx="2" fill="#ff8fab"/><rect x="37" y="13" width="6" height="30" rx="2" fill="#e0c097"/></svg>',
+    book:'<svg class="pic" viewBox="0 0 56 56" aria-hidden="true"><rect width="56" height="56" rx="14" fill="#2a1145"/><path d="M14 16h12a4 4 0 0 1 4 4v22a3 3 0 0 0-3-3H14Z" fill="#c77dff"/><path d="M42 16H30a4 4 0 0 0-4 4v22a3 3 0 0 1 3-3h13Z" fill="#ff8fab" opacity=".85"/></svg>',
+    space:'<svg class="pic" viewBox="0 0 56 56" aria-hidden="true"><rect width="56" height="56" rx="14" fill="#2a1145"/><circle cx="28" cy="28" r="10" fill="#c77dff"/><ellipse cx="28" cy="28" rx="19" ry="6" fill="none" stroke="#e0c097" stroke-width="2" transform="rotate(-20 28 28)"/><circle cx="44" cy="14" r="2" fill="#ff8fab"/><circle cx="12" cy="42" r="1.5" fill="#e0c3fc"/></svg>',
+    net:'<svg class="pic" viewBox="0 0 56 56" aria-hidden="true"><rect width="56" height="56" rx="14" fill="#2a1145"/><g stroke="#e0c3fc" stroke-width="2"><path d="M28 16v24M16 40l12-12 12 12"/></g><circle cx="28" cy="16" r="5" fill="#e0c097"/><circle cx="28" cy="28" r="5" fill="#c77dff"/><circle cx="16" cy="40" r="5" fill="#ff8fab"/><circle cx="40" cy="40" r="5" fill="#ff8fab"/></svg>'
+  };
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const $ = id => document.getElementById(id);
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // background stars
+  const sky = $('sky');
+  for (let i = 0; i < 110; i++) {
+    const s = document.createElement('i');
+    const z = Math.random() < .15 ? 3 : 2;
+    s.style.cssText = `left:${Math.random()*100}%;top:${Math.random()*100}%;width:${z}px;height:${z}px;animation-duration:${(2.5+Math.random()*4).toFixed(1)}s;animation-delay:-${(Math.random()*6).toFixed(1)}s`;
+    sky.appendChild(s);
+  }
+  // stars in the window
+  let ws = '';
+  for (let i = 0; i < 45; i++) {
+    const x = 70 + Math.random()*460, y = 20 + Math.random()*330, r = [0.8,1,1.3,1.7][i % 4];
+    ws += `<circle class="twk" cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${r}" style="animation-duration:${(2.5+Math.random()*4).toFixed(1)}s;animation-delay:-${(Math.random()*6).toFixed(1)}s"/>`;
+  }
+  $('wstars').innerHTML = ws;
+  // code lines on the screen, drawn twice for a seamless loop
+  const cols = ['#c77dff','#ff8fab','#e0c097','#e0c3fc','#7ee8fa'];
+  let lines = '';
+  for (let k = 0; k < 2; k++) for (let i = 0; i < 14; i++) {
+    let x = 200 + [0,0,16,16,32,48][(i*7+3) % 6];
+    const y = 262 + (k*14 + i) * 12;
+    for (let j = 0; j < 1 + (i*5 % 3); j++) {
+      const w = 16 + ((i*37 + j*53) % 52);
+      if (x + w > 404) break;
+      lines += `<rect x="${x}" y="${y}" width="${w}" height="5" rx="2.5" fill="${cols[(i+j*2) % 5]}" opacity=".85"/>`;
+      x += w + 7;
+    }
+  }
+  $('code').innerHTML = lines;
+
+  // language
+  let lang = 'en';
+  try { lang = localStorage.getItem('lang') || ((navigator.language || '').startsWith('fr') ? 'fr' : 'en'); } catch (e) { lang = (navigator.language || '').startsWith('fr') ? 'fr' : 'en'; }
+
+  function render() {
+    const t = T[lang];
+    document.documentElement.lang = lang;
+    document.querySelectorAll('[data-i18n]').forEach(el => { const v = t[el.dataset.i18n]; if (v) el.textContent = v; });
+    $('lang').innerHTML = lang === 'en' ? '<b>EN</b> · FR' : 'EN · <b>FR</b>';
+    $('cards').innerHTML = t.cards.map(([name, desc, stack, repo, pic]) =>
+      `<article class="card">${pics[pic]}<h3>${esc(name)}</h3><p>${esc(desc)}</p><div class="chips">${stack.split(' · ').map(s => `<span>${esc(s)}</span>`).join('')}</div><a class="gh" href="https://github.com/elmirghita/${esc(repo)}" target="_blank" rel="noopener">${esc(t.code)} →</a></article>`).join('');
+    $('skillgrid').innerHTML = t.skills.map(([g, list]) =>
+      `<div class="skill"><h3>${esc(g)}</h3><div class="chips">${list.map(s => `<span>${esc(s)}</span>`).join('')}</div></div>`).join('');
+    restartTyping();
+  }
+
+  // typing effect
+  const typed = $('typed');
+  let timer = null;
+  function restartTyping() {
+    clearTimeout(timer);
+    const roles = T[lang].roles;
+    if (calm) { typed.textContent = roles[0]; return; }
+    let r = 0, n = 0, del = false;
+    const step = () => {
+      const word = roles[r];
+      n += del ? -1 : 1;
+      typed.textContent = word.slice(0, n);
+      let wait = del ? 35 : 70;
+      if (!del && n === word.length) { del = true; wait = 2200; }
+      else if (del && n === 0) { del = false; r = (r + 1) % roles.length; wait = 400; }
+      timer = setTimeout(step, wait);
+    };
+    n = 0; step();
+  }
+
+  $('lang').addEventListener('click', () => {
+    lang = lang === 'en' ? 'fr' : 'en';
+    try { localStorage.setItem('lang', lang); } catch (e) {}
+    render();
+  });
+
+  $('copy').addEventListener('click', async () => {
+    const b = $('copy');
+    try { await navigator.clipboard.writeText('ghita.elmir.cs@gmail.com'); b.textContent = T[lang].copied; }
+    catch (e) { b.textContent = T[lang].copyfail; }
+    setTimeout(() => { b.textContent = T[lang].copy; }, 2200);
+  });
+
+  render();
+}
+</script>
+</body>
+</html>
